@@ -19,15 +19,32 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const siteUrl = getSiteUrl();
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: "D PRIME",
   title: {
     default: "D PRIME — Discover Smarter Living",
     template: "%s | D PRIME",
   },
   description:
     "Thoughtfully selected products designed to make everyday life simpler, smarter, and more convenient.",
+  keywords: [
+    "D PRIME",
+    "dprimestore",
+    "automatic water dispenser pump",
+    "wireless water dispenser",
+    "USB Type-C water pump",
+    "20L bottle water dispenser",
+    "smart home essentials India",
+  ],
+  authors: [{ name: "D PRIME", url: siteUrl }],
+  creator: "D PRIME",
+  publisher: "D PRIME",
+  ...(googleVerification
+    ? { verification: { google: googleVerification } }
+    : {}),
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },
@@ -38,6 +55,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    locale: "en_IN",
     url: "/",
     siteName: "D PRIME",
     title: "D PRIME — Discover Smarter Living",
@@ -62,6 +80,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 

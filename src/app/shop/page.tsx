@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/storefront/Navbar";
 import { Footer } from "@/components/storefront/Footer";
 import { ShopCatalogueClient } from "@/components/storefront/ShopCatalogueClient";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
   getActiveProductsSafe,
   getCategoriesSafe,
   getFeaturedProductSafe,
   getSiteSettingsSafe,
 } from "@/lib/data";
+import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +19,18 @@ export const metadata: Metadata = {
     "Explore thoughtfully selected D PRIME essentials engineered for smarter everyday living.",
   alternates: {
     canonical: "/shop",
+  },
+  openGraph: {
+    title: "Collection | D PRIME",
+    description:
+      "Explore thoughtfully selected D PRIME essentials engineered for smarter everyday living.",
+    url: "/shop",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Collection | D PRIME",
+    description:
+      "Explore thoughtfully selected D PRIME essentials engineered for smarter everyday living.",
   },
 };
 
@@ -36,6 +50,13 @@ export default async function ShopPage({
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-zinc-950">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Collection", path: "/shop" },
+        ])}
+      />
+      {products.length > 0 && <JsonLd data={buildItemListJsonLd(products)} />}
       <Navbar brandName={settings.brandName} logo={settings.logo} />
 
       <main className="flex-1 py-6 sm:py-8">

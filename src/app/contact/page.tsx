@@ -3,7 +3,9 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { Navbar } from "@/components/storefront/Navbar";
 import { Footer } from "@/components/storefront/Footer";
 import { ContactForm } from "@/components/storefront/ContactForm";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getFeaturedProductSafe, getSiteSettingsSafe } from "@/lib/data";
+import { buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +14,11 @@ export const metadata: Metadata = {
   description: "Get in touch with the D PRIME customer support and brand team.",
   alternates: {
     canonical: "/contact",
+  },
+  openGraph: {
+    title: "Contact | D PRIME",
+    description: "Get in touch with the D PRIME customer support and brand team.",
+    url: "/contact",
   },
 };
 
@@ -23,6 +30,12 @@ export default async function ContactPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-zinc-950">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ])}
+      />
       <Navbar brandName={settings.brandName} logo={settings.logo} />
 
       <main className="flex-1 py-8 sm:py-12">

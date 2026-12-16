@@ -4,7 +4,9 @@ import { ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/storefront/Navbar";
 import { Footer } from "@/components/storefront/Footer";
 import { WhyChooseSection } from "@/components/storefront/WhyChooseSection";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getFeaturedProductSafe, getSiteSettingsSafe } from "@/lib/data";
+import { buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +16,12 @@ export const metadata: Metadata = {
     "Learn about D PRIME's mission, vision, and design philosophy for modern everyday living.",
   alternates: {
     canonical: "/about",
+  },
+  openGraph: {
+    title: "About Us | D PRIME",
+    description:
+      "Learn about D PRIME's mission, vision, and design philosophy for modern everyday living.",
+    url: "/about",
   },
 };
 
@@ -25,6 +33,12 @@ export default async function AboutPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-zinc-950">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About Us", path: "/about" },
+        ])}
+      />
       <Navbar brandName={settings.brandName} logo={settings.logo} />
 
       <main className="flex-1">

@@ -7,7 +7,13 @@ import { EngineeringExplodedSection } from "@/components/storefront/EngineeringE
 import { ProductShowcaseSection } from "@/components/storefront/ProductShowcaseSection";
 import { LifestyleShowcaseSection } from "@/components/storefront/LifestyleShowcaseSection";
 import { Footer } from "@/components/storefront/Footer";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getProductBySlugSafe, getSiteSettingsSafe } from "@/lib/data";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildProductJsonLd,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -20,14 +26,21 @@ export async function generateMetadata({
   const product = await getProductBySlugSafe(slug);
 
   if (!product) {
-    return { title: "Product Not Found" };
+    return {
+      title: "Product Not Found",
+      robots: { index: false, follow: false },
+    };
   }
 
-  const image = product.images?.[0]?.url;
+  const images = (product.images ?? []).map((img) => ({
+    url: img.url,
+    alt: img.alt || product.name,
+  }));
 
   return {
     title: product.name,
     description: product.shortDescription,
+    keywords: [product.name, "D PRIME", ...(product.keyFeatures ?? []).slice(0, 5)],
     alternates: {
       canonical: `/products/${product.slug}`,
     },
@@ -35,7 +48,13 @@ export async function generateMetadata({
       title: `${product.name} | D PRIME`,
       description: product.shortDescription,
       url: `/products/${product.slug}`,
-      images: image ? [{ url: image, alt: product.name }] : undefined,
+      images: images.length > 0 ? images : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${product.name} | D PRIME`,
+      description: product.shortDescription,
+      images: images[0]?.url ? [images[0].url] : undefined,
     },
   };
 }
@@ -66,6 +85,17 @@ export default async function ProductLandingPage({
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-zinc-950">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Collection", path: "/shop" },
+          { name: product.name, path: `/products/${product.slug}` },
+        ])}
+      />
+      <JsonLd data={buildProductJsonLd(product, settings.brandName)} />
+      {product.faqs?.length > 0 && (
+        <JsonLd data={buildFaqJsonLd(product.faqs)} />
+      )}
       <Navbar brandName={settings.brandName} logo={settings.logo} />
       <main className="flex-1">
         <HeroSection settings={pageSettings} featuredProduct={product} />
