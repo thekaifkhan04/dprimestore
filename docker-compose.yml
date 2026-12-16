@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: dprime-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dprime
+      POSTGRES_PASSWORD: dprime_local_password
+      POSTGRES_DB: dprime_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - dprime_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dprime -d dprime_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  dprime_pgdata:
